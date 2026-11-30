@@ -605,8 +605,8 @@ pub const VerboseBuilder = struct {
             }
         }
         const config_header = self.ptrBuilder().addConfigHeader(.{ .style = switch (style) {
-            .autoconf_undef => .{ .autoconf_undef = self.ptrBuilder().path(path) },
-            .autoconf_at => .{ .autoconf_at = self.ptrBuilder().path(path) },
+            .autoconf_header => .{ .autoconf_header = self.ptrBuilder().path(path) },
+            .autoconf_file => .{ .autoconf_file = self.ptrBuilder().path(path) },
             else => unreachable,
         }, .include_path = include }, macros);
         self.addConfigHeaderIntoCompile(compile, config_header);
